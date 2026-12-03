@@ -1,0 +1,25 @@
+model_type: world_model_4d
+architecture: voxwam_4d_spacetime_dit_v1
+checkpoint_id: VoxWAM/VoxWAM-WM-LIBERO
+vae_checkpoint_id: VoxWAM/VoxWAM-VAE-ABC8
+latent_stats: configs/latent_stats/libero.json
+
+world_dit:
+  latent_channels: 16
+  hidden_dim: 768
+  depth: 16
+  num_heads: 12
+  mlp_ratio: 4.0
+  max_shape_zyx: [11, 9, 8]
+  time_unit_s: 0.1
+  absolute_xyz_scale: 0.1
+  grid_min_xyz: [-0.32, -0.72, -0.84]
+  latent_stride_m: 0.16
+  rgb_condition_width: 64
+  text_input_dim: 4096
+
+sampling:
+  euler_steps: 20
+  future_frames: 8
+  predict_displacement_16cm: true
+  decode_threshold: 0.5

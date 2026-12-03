@@ -1,0 +1,31 @@
+grid:
+  frame: robot_reference_t0
+  voxel_size_m: 0.02
+  shape_zyx: [88, 72, 64]
+  latent_shape_zyx: [11, 9, 8]
+  latent_stride_m: 0.16
+  minimum_xyz: [-0.32, -0.72, -0.84]
+  maximum_xyz: [0.96, 0.72, 0.92]
+  spatial_downsample_factor: 8
+  temporal_downsample_factor: 1
+
+classes:
+  - { id: 0,  name: unknown,           role: unknown,   rgb: [163, 179, 199] }
+  - { id: 1,  name: support,           role: structure, rgb: [69,  84,  107] }
+  - { id: 2,  name: room_structure,    role: structure, rgb: [48,  61,  79]  }
+  - { id: 3,  name: robot,             role: robot,     rgb: [56,  158, 250] }
+  - { id: 4,  name: bottle_can,        role: object,    rgb: [247, 112, 82]  }
+  - { id: 5,  name: open_vessel,       role: object,    rgb: [250, 186, 46]  }
+  - { id: 6,  name: flat_support,      role: object,    rgb: [41,  209, 173] }
+  - { id: 7,  name: storage_container, role: object,    rgb: [158, 120, 245] }
+  - { id: 8,  name: food,              role: object,    rgb: [242, 143, 56]  }
+  - { id: 9,  name: packaged_goods,    role: object,    rgb: [240, 92,  163] }
+  - { id: 10, name: tool,              role: object,    rgb: [51,  204, 107] }
+  - { id: 11, name: electronics,       role: object,    rgb: [61,  199, 240] }
+  - { id: 12, name: appliance,         role: object,    rgb: [217, 115, 224] }
+  - { id: 13, name: furniture,         role: object,    rgb: [194, 148, 97]  }
+  - { id: 14, name: toy_block,         role: object,    rgb: [245, 71,  87]  }
+  - { id: 15, name: footwear,          role: object,    rgb: [117, 214, 77]  }
+  - { id: 16, name: publication,       role: object,    rgb: [97,  140, 250] }
+  - { id: 17, name: signage,           role: object,    rgb: [250, 217, 82]  }
+  - { id: 18, name: hygiene,           role: object,    rgb: [92,  230, 204] }

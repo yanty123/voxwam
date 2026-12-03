@@ -1,0 +1,30 @@
+Apache License
+Version 2.0, January 2004
+http://www.apache.org/licenses/
+
+Copyright (c) 2026-2027 VoxWAM Authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+
+---
+
+THIRD-PARTY NOTICES & PRETRAINED MODEL WEIGHTS
+
+This inference repository integrates or interfaces with the following external
+pretrained components, each governed by its own upstream license:
+
+1. Depth Anything 3 (DA3METRIC-LARGE) — frozen monocular metric depth/feature prior.
+2. Microsoft Florence-2-large — vision-language encoder backbone (MIT License).
+3. UMT5 / T5 text encoder — frozen instruction context embeddings (Apache 2.0).
+4. FlowChunkCodec point-history architecture & frozen weights adapted from
+   DexForce/UNITAS (please follow upstream UNITAS license terms).

@@ -1,0 +1,27 @@
+model_type: perception
+architecture: voxwam_rgb_to_occ_zoom_v1
+checkpoint_id: VoxWAM/VoxWAM-Perc-LIBERO
+
+grid:
+  shape_zyx: [88, 72, 64]
+  minimum_xyz: [-0.32, -0.72, -0.84]
+  voxel_size_m: 0.02
+  query_stride: 2
+  semantic_channels: 19
+
+frontend:
+  prior_feature_channels: 1024
+  rgb_channels: 64
+  prior_channels: 96
+  volume_channels: 48
+  middle_channels: 96
+  coarse_channels: 96
+  output_channels: 24
+  projection_chunk: 8192
+  use_target_zoom: true
+  threshold: 0.5
+
+da3:
+  model_name: da3metric-large
+  process_res: 504
+  microbatch: 2

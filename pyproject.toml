@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "voxwam"
+version = "0.1.0"
+description = "VoxWAM: 4D Semantic Occupancy Fields for World-Action Manipulation from Multi-View RGB (Inference Release)"
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10,<3.13"
+dependencies = [
+  "einops>=0.8.0",
+  "huggingface-hub>=0.29.0",
+  "numpy>=1.26.0,<2.0.0",
+  "omegaconf>=2.3.0",
+  "pillow>=10.0.0",
+  "pyyaml>=6.0.0",
+  "safetensors>=0.4.5",
+  "torch>=2.5.0",
+  "torchvision>=0.20.0",
+  "transformers>=4.49.0,<4.52.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0.0",
+]
+
+[project.urls]
+Homepage = "https://yanty123.github.io/voxwam/"
+Repository = "https://github.com/yanty123/voxwam"
+Weights = "https://huggingface.co/yanty123/voxwam"
+
+[tool.setuptools.package-dir]
+"" = "src"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["voxwam*"]

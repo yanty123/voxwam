@@ -1,0 +1,37 @@
+model_type: policy
+architecture: voxwam_prerope_policy_v1
+checkpoint_id: VoxWAM/VoxWAM-Policy-LIBERO-RGB
+vae_checkpoint_id: VoxWAM/VoxWAM-VAE-ABC8
+perception_checkpoint_id: VoxWAM/VoxWAM-Perc-LIBERO
+history_codec_id: VoxWAM/VoxWAM-History-Codec
+latent_stats: configs/latent_stats/libero.json
+
+policy:
+  feature_route: C          # "C" = discrete 3D field + 384->768 pooled 2 cm volumetric feature bridge
+  action_dim: 384
+  action_heads: 6
+  action_horizon: 20
+  execute_prefix: 10
+  action_euler_steps: 10
+  florence_image_size: 224
+  context_image_size: 128
+  clean_modulation: zero_embedding
+  context_enabled: true
+
+world_dit:
+  latent_channels: 16
+  hidden_dim: 768
+  depth: 16
+  num_heads: 12
+  mlp_ratio: 4.0
+  max_shape_zyx: [11, 9, 8]
+  time_unit_s: 0.1
+  absolute_xyz_scale: 0.1
+  grid_min_xyz: [-0.32, -0.72, -0.84]
+  latent_stride_m: 0.16
+  rgb_condition_width: 64
+  text_input_dim: 4096
+
+acceleration:
+  mode: eager               # eager | compile | cudagraph | compile_cudagraph
+  autocast_dtype: bfloat16
