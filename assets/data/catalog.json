@@ -1,0 +1,319 @@
+{
+  "perception_cases": [
+    {
+      "id": "perc_libero_mug",
+      "title": "LIBERO-10 \u00b7 Occluded Mug & Microwave",
+      "domain": "LIBERO (Calibrated Dual-512\u00b2 RGB \u00b7 No Depth Sensor)",
+      "classes": [
+        1,
+        2,
+        3,
+        5,
+        12
+      ],
+      "data_url": "assets/data/perc_libero_mug.json"
+    },
+    {
+      "id": "perc_libero_kitchen",
+      "title": "LIBERO-Goal \u00b7 Wine Bottle, Cabinet & Stove",
+      "domain": "LIBERO (Calibrated Dual-512\u00b2 RGB \u00b7 No Depth Sensor)",
+      "classes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        12,
+        13
+      ],
+      "data_url": "assets/data/perc_libero_kitchen.json"
+    },
+    {
+      "id": "perc_libero_study_book",
+      "title": "LIBERO-10 \u00b7 Study Book & Desk Caddy",
+      "domain": "LIBERO (Calibrated Dual-512\u00b2 RGB \u00b7 No Depth Sensor)",
+      "classes": [
+        1,
+        2,
+        3,
+        5,
+        7,
+        16
+      ],
+      "data_url": "assets/data/perc_libero_study_book.json"
+    },
+    {
+      "id": "perc_libero_butter",
+      "title": "LIBERO-Object \u00b7 Small Butter (30 vox) & Basket",
+      "domain": "LIBERO (Calibrated Dual-512\u00b2 RGB \u00b7 No Depth Sensor)",
+      "classes": [
+        1,
+        3,
+        7,
+        9
+      ],
+      "data_url": "assets/data/perc_libero_butter.json"
+    },
+    {
+      "id": "perc_libero_moka",
+      "title": "LIBERO-10 \u00b7 Dual Moka Pots & Flat Stove",
+      "domain": "LIBERO (Calibrated Dual-512\u00b2 RGB \u00b7 No Depth Sensor)",
+      "classes": [
+        1,
+        2,
+        3,
+        5,
+        12
+      ],
+      "data_url": "assets/data/perc_libero_moka.json"
+    },
+    {
+      "id": "perc_libero_groceries",
+      "title": "LIBERO-10 \u00b7 Cluttered Living Room Groceries",
+      "domain": "LIBERO (Calibrated Dual-512\u00b2 RGB \u00b7 No Depth Sensor)",
+      "classes": [
+        1,
+        3,
+        7,
+        9
+      ],
+      "data_url": "assets/data/perc_libero_groceries.json"
+    },
+    {
+      "id": "perc_libero_spatial",
+      "title": "LIBERO-Spatial \u00b7 Bowls, Ramekin, Plate & Cabinet",
+      "domain": "LIBERO (Calibrated Dual-512\u00b2 RGB \u00b7 No Depth Sensor)",
+      "classes": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        9,
+        12,
+        13
+      ],
+      "data_url": "assets/data/perc_libero_spatial.json"
+    },
+    {
+      "id": "perc_libero_drawer",
+      "title": "LIBERO-Goal \u00b7 Top Drawer Bowl & Wine Rack",
+      "domain": "LIBERO (Calibrated Dual-512\u00b2 RGB \u00b7 No Depth Sensor)",
+      "classes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        12,
+        13
+      ],
+      "data_url": "assets/data/perc_libero_drawer.json"
+    }
+  ],
+  "world_cases": [
+    {
+      "id": "wm_libero_mug",
+      "title": "LIBERO-10 \u00b7 Put Mug in Microwave & Close",
+      "embodiment": "Franka Panda \u00b7 LIBERO-10",
+      "classes": [
+        1,
+        2,
+        3,
+        5,
+        12,
+        13
+      ],
+      "data_url": "assets/data/wm_libero_mug.json"
+    },
+    {
+      "id": "wm_libero_drawer",
+      "title": "LIBERO-Goal \u00b7 Open Middle Cabinet Drawer",
+      "embodiment": "Franka Panda \u00b7 LIBERO-Goal",
+      "classes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        12,
+        13
+      ],
+      "data_url": "assets/data/wm_libero_drawer.json"
+    },
+    {
+      "id": "wm_libero_stove",
+      "title": "LIBERO-10 \u00b7 Stove & Moka Pot",
+      "embodiment": "Franka Panda \u00b7 LIBERO-10",
+      "classes": [
+        1,
+        2,
+        3,
+        5,
+        12
+      ],
+      "data_url": "assets/data/wm_libero_stove.json"
+    },
+    {
+      "id": "wm_libero_groceries",
+      "title": "LIBERO-10 \u00b7 Soup & Sauce into Basket",
+      "embodiment": "Franka Panda \u00b7 LIBERO-10",
+      "classes": [
+        1,
+        3,
+        7,
+        9
+      ],
+      "data_url": "assets/data/wm_libero_groceries.json"
+    },
+    {
+      "id": "wm_libero_cheese",
+      "title": "LIBERO-Goal \u00b7 Put Cream Cheese in Bowl",
+      "embodiment": "Franka Panda \u00b7 LIBERO-Goal",
+      "classes": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        9,
+        12,
+        13
+      ],
+      "data_url": "assets/data/wm_libero_cheese.json"
+    },
+    {
+      "id": "wm_libero_soup",
+      "title": "LIBERO-Object \u00b7 Alphabet Soup in Basket",
+      "embodiment": "Franka Panda \u00b7 LIBERO-Object",
+      "classes": [
+        1,
+        3,
+        7,
+        9
+      ],
+      "data_url": "assets/data/wm_libero_soup.json"
+    },
+    {
+      "id": "wm_libero_spatial_between",
+      "title": "LIBERO-Spatial \u00b7 Bowl Between Plate & Ramekin",
+      "embodiment": "Franka Panda \u00b7 LIBERO-Spatial",
+      "classes": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        9,
+        12,
+        13
+      ],
+      "data_url": "assets/data/wm_libero_spatial_between.json"
+    },
+    {
+      "id": "wm_libero_spatial_drawer",
+      "title": "LIBERO-Spatial \u00b7 Bowl from Top Drawer to Plate",
+      "embodiment": "Franka Panda \u00b7 LIBERO-Spatial",
+      "classes": [
+        1,
+        2,
+        3,
+        5,
+        6,
+        9,
+        12,
+        13
+      ],
+      "data_url": "assets/data/wm_libero_spatial_drawer.json"
+    }
+  ],
+  "videos": [
+    {
+      "id": "libero_goal_drawer_t4",
+      "suite": "LIBERO \u00b7 Goal",
+      "category": "goal",
+      "task": "Articulated Cabinet Drawer Opening",
+      "instruction": "Open the middle drawer of the wooden cabinet",
+      "badge": "Success \u00b7 116 frames",
+      "filename": "libero_goal_drawer_t4.mp4",
+      "url": "assets/videos/libero_goal_drawer_t4.mp4"
+    },
+    {
+      "id": "libero_goal_drawer_t3",
+      "suite": "LIBERO \u00b7 Goal",
+      "category": "goal",
+      "task": "Drawer Handle Grasp & Pull (Seed 3)",
+      "instruction": "Open the middle drawer of the wooden cabinet",
+      "badge": "Success \u00b7 144 frames",
+      "filename": "libero_goal_drawer_t3.mp4",
+      "url": "assets/videos/libero_goal_drawer_t3.mp4"
+    },
+    {
+      "id": "libero_goal_cabinet_t1",
+      "suite": "LIBERO \u00b7 Goal",
+      "category": "goal",
+      "task": "Elevated Cabinet-Top Placement",
+      "instruction": "Put the bowl on top of the wooden cabinet",
+      "badge": "Success \u00b7 83 frames",
+      "filename": "libero_goal_cabinet_t1.mp4",
+      "url": "assets/videos/libero_goal_cabinet_t1.mp4"
+    },
+    {
+      "id": "libero_goal_cabinet_t3",
+      "suite": "LIBERO \u00b7 Goal",
+      "category": "goal",
+      "task": "Elevated Cabinet-Top Placement (Seed 3)",
+      "instruction": "Put the bowl on top of the wooden cabinet",
+      "badge": "Success \u00b7 84 frames",
+      "filename": "libero_goal_cabinet_t3.mp4",
+      "url": "assets/videos/libero_goal_cabinet_t3.mp4"
+    },
+    {
+      "id": "libero_object_dressing_t3",
+      "suite": "LIBERO \u00b7 Object",
+      "category": "object",
+      "task": "Cluttered Grocery Grasping",
+      "instruction": "Pick up the salad dressing and place it in the basket",
+      "badge": "Success \u00b7 103 frames",
+      "filename": "libero_object_dressing_t3.mp4",
+      "url": "assets/videos/libero_object_dressing_t3.mp4"
+    },
+    {
+      "id": "libero_object_dressing_t1",
+      "suite": "LIBERO \u00b7 Object",
+      "category": "object",
+      "task": "Cluttered Grocery Grasping (Seed 1)",
+      "instruction": "Pick up the salad dressing and place it in the basket",
+      "badge": "Success \u00b7 113 frames",
+      "filename": "libero_object_dressing_t1.mp4",
+      "url": "assets/videos/libero_object_dressing_t1.mp4"
+    },
+    {
+      "id": "libero_spatial_bowl_t3",
+      "suite": "LIBERO \u00b7 Spatial",
+      "category": "spatial",
+      "task": "Pick & Place Bowl Among Obstacles",
+      "instruction": "Pick up the black bowl between the plate and the ramekin and place it on the plate",
+      "badge": "Success \u00b7 72 frames",
+      "filename": "libero_spatial_bowl_t3.mp4",
+      "url": "assets/videos/libero_spatial_bowl_t3.mp4"
+    },
+    {
+      "id": "libero_spatial_bowl_t2",
+      "suite": "LIBERO \u00b7 Spatial",
+      "category": "spatial",
+      "task": "Pick & Place Bowl Among Obstacles (Seed 2)",
+      "instruction": "Pick up the black bowl between the plate and the ramekin and place it on the plate",
+      "badge": "Success \u00b7 75 frames",
+      "filename": "libero_spatial_bowl_t2.mp4",
+      "url": "assets/videos/libero_spatial_bowl_t2.mp4"
+    }
+  ]
+}

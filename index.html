@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VoxWAM: 4D Semantic Occupancy Fields for World-Action Manipulation</title>
+  <meta name="description" content="VoxWAM: 3D-native world-action framework operating purely from calibrated multi-view RGB on LIBERO and LIBERO-Plus without depth sensors or web-video generative backbones.">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand"><span class="brand-cube"></span>VoxWAM</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#world-demo">4D World Generation</a>
+        <a href="#rgb2occ-demo">RGB → 3D Occupancy</a>
+        <a href="#rollouts">LIBERO Rollouts</a>
+        <a href="#results">Benchmarks &amp; Scale</a>
+        <a href="#method">Architecture</a>
+        <a href="#inference">LIBERO Release</a>
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle light and dark theme">Light / Dark</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <section class="hero">
+      <div class="venue-pill">3D-Native World-Action Model · LIBERO Inference Release · Pure Calibrated RGB</div>
+      <h1><span class="accent">VoxWAM</span>: 4D Semantic Occupancy Fields for World-Action Manipulation from Multi-View RGB</h1>
+      <div class="authors">VoxWAM Project Team &nbsp;·&nbsp; Open-Source LIBERO Inference Code, 4D World Model &amp; Policy Weights</div>
+
+      <div class="cta-row">
+        <a class="btn-cta primary" href="#world-demo">4D World Model Demo ↓</a>
+        <a class="btn-cta" href="#rgb2occ-demo">RGB → 3D Occupancy ↓</a>
+        <a class="btn-cta" href="https://github.com/yanty123/voxwam">Inference Code <span class="badge-soon">GitHub</span></a>
+        <a class="btn-cta" href="https://huggingface.co/yanty123/voxwam">Weights <span class="badge-soon">HuggingFace</span></a>
+        <a class="btn-cta" href="#bibtex">Paper &amp; BibTeX</a>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="stat-tile">
+          <div class="stat-label">LIBERO-Plus Camera OOD</div>
+          <div class="stat-value">85.6%</div>
+          <div class="stat-sub">1,369 / 1,599 severe viewpoint shifts (pure RGB)</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-label">Standard LIBERO &amp; Full Plus</div>
+          <div class="stat-value">98.7%</div>
+          <div class="stat-sub">82.51% across all 10,030 LIBERO-Plus OOD trials</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-label">Compact WAM Policy</div>
+          <div class="stat-value">0.8B</div>
+          <div class="stat-sub">7.5× smaller than 6B video WAMs · 0.21B 4D DiT</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-label">3D Field &amp; 4D Dynamics</div>
+          <div class="stat-value">95.7%</div>
+          <div class="stat-sub">LIBERO post-VAE IoU · 70.7% 4D dynamic New F1</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="figure-frame">
+          <img src="assets/figures/teaser.png" alt="VoxWAM teaser comparing pixel video WAMs, sparse point flow, and dense 4D semantic occupancy fields">
+        </div>
+        <div class="figure-caption">
+          <strong>Overview.</strong> Unlike sparse surface point clouds that leave interior cavities and vacated free space undefined, <strong>VoxWAM</strong> models dense, solid 2 cm metric 3D semantic occupancy fields across 19 physical workspace categories—unifying sensor-depth-free RGB perception, action-conditioned 4D world forecasting, and compact 0.8B closed-loop control on LIBERO &amp; LIBERO-Plus.
+        </div>
+      </div>
+    </section>
+
+    <!-- Stage 1: Interactive 4D World Model Future Generation (LIBERO) -->
+    <section id="world-demo">
+      <div class="section-head">
+        <div class="section-eyebrow">Interactive 4D World Model · VoxWAM-WM-LIBERO</div>
+        <h2>Action-Conditioned 4D Occupancy Future Generation</h2>
+        <p>Drag anywhere on the 3D stage to orbit and zoom. Watch <strong>VoxWAM-WM</strong> roll out dense 2 cm semantic occupancy from <strong>t0 → F8 (~1.6 s future)</strong> across LIBERO-10, Goal, Object, and Spatial manipulation scenes—capturing object transport, drawer articulation, and vacated free-space clearance.</p>
+      </div>
+
+      <div class="stage-shell">
+        <div id="wm-pills" class="stage-top" aria-label="Select LIBERO 4D world simulation scene"></div>
+
+        <div class="stage-viewport-wrap">
+          <div id="wm-rgb-views" class="stage-rgb-dock"></div>
+          <div class="stage-hud-top">
+            <select id="wm-cam-preset" class="hud-select" aria-label="Camera preset">
+              <option value="iso">View: Isometric</option>
+              <option value="front">View: Front</option>
+              <option value="side">View: Side</option>
+              <option value="top">View: Top-Down</option>
+              <option value="custom" disabled>View: Custom Orbit</option>
+            </select>
+            <button id="wm-reset" class="hud-btn" type="button">Reset Camera</button>
+            <button id="wm-gt-toggle" class="hud-btn" type="button">Compare GT Future</button>
+          </div>
+          <canvas id="wm-canvas" class="stage-canvas"></canvas>
+          <div class="stage-hud-bottom">
+            <div class="stage-caption-box">
+              <div id="wm-caption" class="stage-caption-text">Loading 4D rollout…</div>
+              <div id="wm-badge" class="stage-badge-text"></div>
+            </div>
+            <div class="orbit-hint">Drag to Orbit 360° · Scroll to Zoom</div>
+          </div>
+        </div>
+
+        <div class="timeline-bar">
+          <button id="wm-play" class="hud-btn active" type="button">Pause Rollout</button>
+          <span style="font-size:0.78rem;color:#9cb0ca">t0</span>
+          <input id="wm-slider" class="timeline-slider" type="range" min="0" max="8" step="1" value="0" aria-label="Future horizon slider t0 to F8">
+          <span style="font-size:0.78rem;color:#9cb0ca">F8</span>
+          <div id="wm-horizon-readout" class="horizon-readout">t0 (0.00s)</div>
+        </div>
+
+        <div class="taxonomy-strip-head">
+          <span><strong>Full 19-Class Semantic Lattice (2 cm³):</strong> click any category pill to toggle visibility (highlighted pills are active in this LIBERO scene)</span>
+          <div style="display:flex;gap:6px">
+            <button id="wm-all-btn" class="hud-btn" type="button">Show All 19</button>
+            <button id="wm-obj-btn" class="hud-btn" type="button">Robot + Objects Only</button>
+          </div>
+        </div>
+        <div id="wm-taxonomy" class="taxonomy-grid"></div>
+      </div>
+    </section>
+
+    <!-- Stage 2: Interactive Calibrated RGB -> 3D Semantic Occupancy (LIBERO) -->
+    <section id="rgb2occ-demo">
+      <div class="section-head">
+        <div class="section-eyebrow">Sensor-Depth-Free Volumetric Perception · VoxWAM-Perc-LIBERO</div>
+        <h2>Calibrated Multi-View RGB → 3D Semantic Occupancy</h2>
+        <p>From only synchronized dual-$512^2$ RGB views and camera calibration—<strong>with zero hardware depth sensors and zero input 3D fields</strong>—depth-guided lifting + 4-crop volumetric zoom reconstructs crisp 2 cm solid geometry at <strong>95.68%</strong> post-VAE semantic IoU and <strong>92.74%</strong> target recall.</p>
+      </div>
+
+      <div class="stage-shell">
+        <div id="perc-pills" class="stage-top" aria-label="Select LIBERO RGB to 3D occupancy scene"></div>
+
+        <div class="stage-viewport-wrap">
+          <div id="perc-rgb-views" class="stage-rgb-dock"></div>
+          <div class="stage-hud-top">
+            <select id="perc-cam-preset" class="hud-select" aria-label="Camera preset">
+              <option value="iso">View: Isometric</option>
+              <option value="front">View: Front</option>
+              <option value="side">View: Side</option>
+              <option value="top">View: Top-Down</option>
+              <option value="custom" disabled>View: Custom Orbit</option>
+            </select>
+            <button id="perc-reset" class="hud-btn" type="button">Reset Camera</button>
+            <button id="perc-gt-toggle" class="hud-btn" type="button">Compare GT Ref</button>
+          </div>
+          <canvas id="perc-canvas" class="stage-canvas"></canvas>
+          <div class="stage-hud-bottom">
+            <div class="stage-caption-box">
+              <div id="perc-caption" class="stage-caption-text">Loading 3D occupancy…</div>
+              <div id="perc-badge" class="stage-badge-text"></div>
+            </div>
+            <div class="orbit-hint">Drag to Orbit 360° · Scroll to Zoom</div>
+          </div>
+        </div>
+
+        <div class="taxonomy-strip-head">
+          <span><strong>Full 19-Class Semantic Taxonomy (0–18):</strong> click any class pill to toggle visibility on the 2 cm volumetric workspace</span>
+          <div style="display:flex;gap:6px">
+            <button id="perc-all-btn" class="hud-btn" type="button">Show All 19</button>
+            <button id="perc-obj-btn" class="hud-btn" type="button">Robot + Objects Only</button>
+          </div>
+        </div>
+        <div id="perc-taxonomy" class="taxonomy-grid"></div>
+      </div>
+    </section>
+
+    <section id="rollouts">
+      <div class="section-head">
+        <div class="section-eyebrow">Closed-Loop Execution</div>
+        <h2>LIBERO Closed-Loop Manipulation Rollouts</h2>
+        <p>Verified simulator executions across LIBERO Goal, Object, and Spatial manipulation suites.</p>
+      </div>
+      <div class="filter-row">
+        <button class="mini-btn active" type="button" data-vid-filter="all">All Suites (8)</button>
+        <button class="mini-btn" type="button" data-vid-filter="goal">LIBERO · Goal</button>
+        <button class="mini-btn" type="button" data-vid-filter="object">LIBERO · Object</button>
+        <button class="mini-btn" type="button" data-vid-filter="spatial">LIBERO · Spatial</button>
+      </div>
+      <div id="video-grid" class="video-grid"></div>
+    </section>
+
+    <!-- Cross-Method LIBERO & LIBERO-Plus Comparisons -->
+    <section id="results">
+      <div class="section-head">
+        <div class="section-eyebrow">Cross-Method Comparison · LIBERO &amp; LIBERO-Plus</div>
+        <h2>Superior Viewpoint Robustness at a Fraction of Baseline Model Scale</h2>
+        <p>Without billion-scale web-video generative backbones or 100k+ external robot trajectories, our <strong>0.8B</strong> VoxWAM policy outperforms <strong>2B–7.5B</strong> video WAMs, 3D/4D WAMs, and VLAs on LIBERO-Plus camera viewpoint shifts.</p>
+      </div>
+
+      <div class="charts-grid">
+        <div class="card">
+          <div class="chart-header">
+            <div>
+              <h3 class="chart-title">Closed-Loop Success Across Methods (%)</h3>
+              <p class="chart-sub">Switch LIBERO / LIBERO-Plus axes; hover any bar for policy scale &amp; pretraining data.</p>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap">
+              <button class="mini-btn active" type="button" data-metric-btn="plusCam">Plus · Camera OOD</button>
+              <button class="mini-btn" type="button" data-metric-btn="plusOverall">Plus · All 10,030</button>
+              <button class="mini-btn" type="button" data-metric-btn="plusNoise">Plus · Noise</button>
+              <button class="mini-btn" type="button" data-metric-btn="libero">Standard LIBERO</button>
+            </div>
+          </div>
+          <div class="chart-legend">
+            <span class="legend-item"><span class="swatch" style="background:var(--series-1)"></span>VoxWAM (0.8B, Pure RGB)</span>
+            <span class="legend-item"><span class="swatch" style="background:var(--series-2)"></span>3D / 4D WAMs (1.7B–6B)</span>
+            <span class="legend-item"><span class="swatch" style="background:var(--series-3)"></span>Video WAMs &amp; VLAs (2B–7.5B)</span>
+          </div>
+          <div id="benchmark-svg-wrap" class="svg-wrap"></div>
+          <div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+            <span class="case-meta">*Denotes baselines pretrained on large external multi-robot corpora (e.g., UNITAS ~100k+ ep.).</span>
+            <button id="toggle-table-btn" class="mini-btn" type="button">View Full LIBERO-Plus Table</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="chart-header">
+            <div>
+              <h3 class="chart-title">Accuracy vs. Policy Scale (Pareto Frontier)</h3>
+              <p class="chart-sub">Top-right is better: <strong>0.8B</strong> VoxWAM beats 6B video/4D WAMs with <strong>7.5× fewer parameters</strong>.</p>
+            </div>
+          </div>
+          <div class="chart-legend">
+            <span class="legend-item"><span class="swatch" style="background:var(--series-1)"></span>VoxWAM (Ours)</span>
+            <span class="legend-item"><span class="swatch" style="background:var(--series-2)"></span>3D / 4D WAMs</span>
+            <span class="legend-item"><span class="swatch" style="background:var(--series-3)"></span>Video WAMs &amp; VLAs</span>
+          </div>
+          <div id="pareto-svg-wrap" class="svg-wrap"></div>
+          <p class="case-meta" style="margin:8px 0 0">Single-prefill pre-RoPE routing avoids multi-billion-parameter future decoding, The single-stream profiling configuration uses <strong>5.4 GiB VRAM</strong> and reaches 184 ms P50 on an RTX 5090 D.</p>
+        </div>
+      </div>
+
+      <div id="table-twin-wrap" class="card" style="margin-top:16px" hidden>
+        <h3 class="chart-title" style="margin-bottom:10px">Complete LIBERO &amp; Seven-Axis LIBERO-Plus Comparison Table (%)</h3>
+        <div style="overflow-x:auto">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Method</th><th class="num">Params</th><th class="num">LIBERO</th>
+                <th class="num">Camera</th><th class="num">Robot</th><th class="num">Lang.</th>
+                <th class="num">Light</th><th class="num">BG</th><th class="num">Noise</th>
+                <th class="num">Layout</th><th class="num">Overall</th>
+              </tr>
+            </thead>
+            <tbody id="benchmark-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="method">
+      <div class="section-head">
+        <div class="section-eyebrow">Unified 3D-Native Framework</div>
+        <h2>Architecture Overview</h2>
+        <p>All three modules share an episode-fixed 88×72×64 (2 cm, 19-class) workspace lattice compressed 8× spatially and 1× causally in time by a frozen 3D Occupancy VAE.</p>
+      </div>
+      <div class="card">
+        <div class="figure-frame">
+          <img src="assets/figures/overview.png" alt="VoxWAM four-part architecture diagram">
+        </div>
+        <div class="method-steps">
+          <div class="step-card">
+            <div class="step-num">01 · Calibrated RGB → 3D Field</div>
+            <h3>Depth-Guided Lifting &amp; Zoom</h3>
+            <p>Frozen DA3 depth priors eliminate ray smearing while 4 overlapping rescaled crops recover small entities and thin rims at 95.68% LIBERO post-VAE semantic IoU.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">02 · VoxWAM-WM (4D DiT)</div>
+            <h3>Action-Conditioned 4D Dynamics</h3>
+            <p>Conditions latent rectified flow and 16 cm 3D displacement readout on swept 3D robot volumes—predicting object transport, clearance, and articulation over 1.6 s horizons.</p>
+          </div>
+          <div class="step-card">
+            <div class="step-num">03 · Single-Prefill WAM Policy</div>
+            <h3>Causal-Isolated Pre-RoPE Routing</h3>
+            <p>Couples predicted 3D fields and pooled 2 cm volumetric features with the pretrained world trunk via pre-RoPE K/V routing—generating actions in 10 Euler steps without future volume decoding.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="inference">
+      <div class="section-head">
+        <div class="section-eyebrow">Open-Source LIBERO Inference Release</div>
+        <h2>Standalone Python API &amp; LIBERO Weight Layout</h2>
+        <p>Unified inference pipelines for LIBERO RGB-to-3D occupancy perception, 4D world simulation, and closed-loop manipulation policy execution.</p>
+      </div>
+
+      <div class="code-grid">
+        <div class="card">
+          <h3 class="chart-title" style="margin-bottom:10px">Quickstart: RGB → 3D Occupancy / 4D World / Action</h3>
+<pre class="code-block"><code>import torch
+from voxwam import VoxWAMPolicyPipeline, VoxWAMWorldModel
+
+# 1. Calibrated RGB -> 3D Semantic Field & Closed-Loop LIBERO Action
+policy = VoxWAMPolicyPipeline.from_pretrained(
+    "checkpoints/VoxWAM-Policy-LIBERO-RGB",
+    vae_repo_or_dir="checkpoints/VoxWAM-VAE-ABC8",
+    perception_repo_or_dir="checkpoints/VoxWAM-Perc-LIBERO",
+    history_codec_repo_or_dir="checkpoints/VoxWAM-History-Codec",
+    da3_checkpoint="checkpoints/da3metric-large/model.safetensors",
+    umt5_repo_or_dir="google/umt5-xxl", device="cuda"
+)
+out = policy.infer(
+    rgb_uint8=calibrated_rgb,    # (2, 512, 512, 3) uint8, no depth sensor
+    intrinsics=K,                # (2, 3, 3)
+    extrinsics=T_ref_from_cam,   # (2, 4, 4)
+    instruction="put the yellow and white mug in the microwave and close it",
+    state20=robot_state,
+    action_times=query_times,
+    raw_history=history_tensors,
+)
+action_chunk = out["actions20"]  # (20, 20) relative command chunk
+
+# 2. Action-Conditioned 4D World Rollout (t0 -> F1..F8)
+wm = VoxWAMWorldModel.from_pretrained(
+    "checkpoints/VoxWAM-WM-LIBERO",
+    vae_repo_or_dir="checkpoints/VoxWAM-VAE-ABC8",
+    umt5_repo_or_dir="google/umt5-xxl", device="cuda"
+)
+future_4d = wm.simulate(
+    current_occ=torch.from_numpy(out["occupancy"]).unsqueeze(0),
+    future_robot_occ=candidate_robot_occ_f1_f8,
+    rgb_current=rgb_context,
+    patch_geometry=patch_geometry,
+    patch_valid=patch_valid,
+    frame_times=frame_times_seconds,
+    instruction="open the middle drawer of the cabinet",
+)</code></pre>
+        </div>
+
+        <div class="card">
+          <h3 class="chart-title" style="margin-bottom:10px">LIBERO Checkpoint Layout (SafeTensors)</h3>
+          <table class="data-table">
+            <thead>
+              <tr><th>Checkpoint ID</th><th>Module</th><th class="num">Size</th><th>Highlight</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><code>VoxWAM-VAE-ABC8</code></td><td>Causal 3D VAE</td><td class="num">141M</td><td>98.86% GT→VAE IoU (57M enc.)</td></tr>
+              <tr><td><code>VoxWAM-History-Codec</code></td><td>History Encoder</td><td class="num">1.9M</td><td>Continuous-time trajectory codec</td></tr>
+              <tr><td><code>VoxWAM-Perc-LIBERO</code></td><td>RGB→OCC (+Zoom)</td><td class="num">2.4M*</td><td>95.68% IoU · 92.74% target recall</td></tr>
+              <tr><td><code>VoxWAM-WM-LIBERO</code></td><td>4D World DiT</td><td class="num">214M</td><td>70.65% New F1 · 97.52% Obj IoU · 4.92 cm EPE</td></tr>
+              <tr><td><code>VoxWAM-Policy-LIBERO-RGB</code></td><td>WAM Policy (Route C)</td><td class="num">801M</td><td>94.65% LIBERO · 82.51% Plus · 85.62% Cam.</td></tr>
+            </tbody>
+          </table>
+          <p class="case-meta" style="margin:10px 0 0">*Paired with frozen Depth-Anything-3 (334M). Policy weights already bundle fine-tuned encoder-only Florence-2 weights and lightweight tokenizer metadata.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="bibtex">
+      <div class="section-head">
+        <div class="section-eyebrow">Citation</div>
+        <h2>BibTeX</h2>
+      </div>
+      <div class="bib-wrap">
+        <button id="copy-bib-btn" class="copy-btn" type="button">Copy BibTeX</button>
+<pre id="bibtex-code" class="code-block"><code>@misc{voxwam2026,
+  title     = {VoxWAM: 4D Semantic Occupancy Fields for World-Action Manipulation from Multi-View RGB},
+  author    = {VoxWAM Authors},
+  note      = {Preprint},
+  year      = {2026}
+}</code></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      VoxWAM LIBERO Release · All 3D voxel grids and closed-loop rollout videos on this page are rendered directly from real saved LIBERO model predictions without post-processing.
+    </div>
+  </footer>
+
+  <div id="viz-tooltip" class="viz-tooltip" role="status" aria-live="polite"></div>
+
+  <script src="assets/data/bundle.js"></script>
+  <script src="assets/viewer.js"></script>
+  <script src="assets/app.js"></script>
+  <script src="assets/charts.js"></script>
+</body>
+</html>
