@@ -40,13 +40,13 @@
       <div class="kpi-grid">
         <div class="stat-tile">
           <div class="stat-label">LIBERO-Plus Camera OOD</div>
-          <div class="stat-value">85.6%</div>
-          <div class="stat-sub">1,369 / 1,599 severe viewpoint shifts (pure RGB)</div>
+          <div class="stat-value">92.62%</div>
+          <div class="stat-sub">1,481 / 1,599 viewpoint shifts (calibrated RGB)</div>
         </div>
         <div class="stat-tile">
           <div class="stat-label">Standard LIBERO &amp; Full Plus</div>
-          <div class="stat-value">98.7%</div>
-          <div class="stat-sub">82.51% across all 10,030 LIBERO-Plus OOD trials</div>
+          <div class="stat-value">98.35%</div>
+          <div class="stat-sub">87.34% across all 10,030 official LIBERO-Plus trials</div>
         </div>
         <div class="stat-tile">
           <div class="stat-label">Compact WAM Policy</div>
@@ -65,7 +65,7 @@
           <img src="assets/figures/teaser.png" alt="VoxWAM teaser comparing pixel video WAMs, sparse point flow, and dense 4D semantic occupancy fields">
         </div>
         <div class="figure-caption">
-          <strong>Overview.</strong> Unlike sparse surface point clouds that leave interior cavities and vacated free space undefined, <strong>VoxWAM</strong> models dense, solid 2 cm metric 3D semantic occupancy fields across 19 physical workspace categories—unifying sensor-depth-free RGB perception, action-conditioned 4D world forecasting, and compact 0.8B closed-loop control on LIBERO &amp; LIBERO-Plus.
+          <strong>Overview.</strong> VoxWAM uses a 2 cm, 19-class semantic occupancy field for calibrated RGB perception, 4D forecasting, and closed-loop control. The teaser shows the original policy checkpoint. The results on this page use the Route C continuation at EMA step 4500, trained with terminal action supervision and synchronized language inputs.
         </div>
       </div>
     </section>
@@ -172,7 +172,7 @@
       <div class="section-head">
         <div class="section-eyebrow">Closed-Loop Execution</div>
         <h2>LIBERO Closed-Loop Manipulation Rollouts</h2>
-        <p>Verified simulator executions across LIBERO Goal, Object, and Spatial manipulation suites.</p>
+        <p>Recorded executions from earlier LIBERO models across the Goal, Object, and Spatial suites.</p>
       </div>
       <div class="filter-row">
         <button class="mini-btn active" type="button" data-vid-filter="all">All Suites (8)</button>
@@ -343,7 +343,7 @@ future_4d = wm.simulate(
               <tr><td><code>VoxWAM-History-Codec</code></td><td>History Encoder</td><td class="num">1.9M</td><td>Continuous-time trajectory codec</td></tr>
               <tr><td><code>VoxWAM-Perc-LIBERO</code></td><td>RGB→OCC (+Zoom)</td><td class="num">2.4M*</td><td>95.68% IoU · 92.74% target recall</td></tr>
               <tr><td><code>VoxWAM-WM-LIBERO</code></td><td>4D World DiT</td><td class="num">160.4M</td><td>70.65% New F1 · 97.52% Obj IoU · 4.92 cm EPE</td></tr>
-              <tr><td><code>VoxWAM-Policy-LIBERO-RGB</code></td><td>WAM Policy (Route C)</td><td class="num">801M</td><td>94.65% LIBERO · 82.51% Plus · 85.62% Cam.</td></tr>
+              <tr><td><code>VoxWAM-Policy-LIBERO-RGB</code></td><td>WAM Policy (Route C, EMA4500)</td><td class="num">801M</td><td>98.35% LIBERO · 87.34% Plus · 92.62% Cam.</td></tr>
             </tbody>
           </table>
           <p class="case-meta" style="margin:10px 0 0">*Paired with frozen Depth-Anything-3 (334M). Policy weights already bundle fine-tuned encoder-only Florence-2 weights and lightweight tokenizer metadata.</p>

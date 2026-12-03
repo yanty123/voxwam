@@ -7,7 +7,7 @@
   const qa = sel => Array.from(document.querySelectorAll(sel));
 
   const BENCHMARKS = [
-    { name: 'VoxWAM (Ours)', family: 'ours', slot: '--series-1', paramsB: 0.8, ditM: 213.7, ext: 'None (zero web-video/external robot)', libero: 94.65, plusCam: 85.62, plusRob: 70.19, plusLang: 79.64, plusLight: 92.73, plusBg: 79.65, plusNoise: 91.57, plusLay: 79.54, plusOverall: 82.51 },
+    { name: 'VoxWAM (Ours)', family: 'ours', slot: '--series-1', paramsB: 0.8, ditM: 213.7, ext: 'No web-video backbone or large external robot corpus', libero: 98.35, plusCam: 92.62, plusRob: 73.03, plusLang: 85.82, plusLight: 95.53, plusBg: 86.06, plusNoise: 95.07, plusLay: 84.52, plusOverall: 87.34 },
     { name: 'UNITAS*', family: '3d', slot: '--series-2', paramsB: 1.7, ditM: 1082.3, ext: '9-source (~100k+ robot ep.)', libero: 99.80, plusCam: 82.10, plusRob: 94.20, plusLang: 85.00, plusLight: 98.10, plusBg: 96.30, plusNoise: 84.50, plusLay: 87.70, plusOverall: 89.10 },
     { name: 'Flex-pi*', family: '3d', slot: '--series-2', paramsB: 6.0, ditM: 6000, ext: '500 hrs + web video', libero: 98.50, plusCam: 73.70, plusRob: 53.10, plusLang: 84.30, plusLight: 91.90, plusBg: 93.80, plusNoise: 93.40, plusLay: 82.90, plusOverall: 80.90 },
     { name: 'PrismWAM', family: '3d', slot: '--series-2', paramsB: 6.0, ditM: 6000, ext: '2.3k hrs + web video', libero: 99.35, plusCam: 60.60, plusRob: 67.61, plusLang: 92.13, plusLight: 99.65, plusBg: 99.54, plusNoise: 67.46, plusLay: 81.70, plusOverall: 79.44 },
