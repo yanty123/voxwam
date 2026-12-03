@@ -17,7 +17,7 @@
 ## Highlights
 
 - **Pure Calibrated Multi-View RGB (Zero Depth Sensors):** Reconstructs dense $2\,\text{cm}$, $19$-class metric 3D semantic occupancy ($88\times 72\times 64$) via depth-guided lifting and 4-crop volumetric zoom (**`95.68%`** post-VAE semantic IoU and **`92.74%`** target recall on LIBERO).
-- **Action-Conditioned 4D World Model (`VoxWAM-WM`):** Conditions a 16-layer 4D spatiotemporal DiT (`0.21B`) on swept 3D robot volumes inside a shared causal 3D Occupancy VAE latent space—simulating object transport, drawer articulation, vacated free-space clearance, and 3D physical displacements (**`70.65%`** dynamic New F1, **`97.52%`** Object IoU, **`3.82%`** Ghost, **`4.92 cm`** displacement EPE on LIBERO).
+- **Action-Conditioned 4D World Model (`VoxWAM-WM`):** Conditions a 16-layer 4D spatiotemporal DiT (`160.4M` parameters) on swept 3D robot volumes inside a shared causal 3D Occupancy VAE latent space. It predicts object transport, drawer articulation, clearance, and 3D displacement (**`70.65%`** dynamic New F1, **`97.52%`** Object IoU, **`3.82%`** Ghost, **`4.92 cm`** displacement EPE on LIBERO).
 - **Compact & View-Invariant Closed-Loop Policy (`0.8B`):** Couples hierarchical 3D fields and pooled volumetric features via causal-isolated pre-RoPE memory routing for single-prefill, future-decoding-free control:
   - **Standard LIBERO (4 suites, 2,000 trials):** **`94.65%`**
   - **Full LIBERO-Plus (all 10,030 OOD trials):** **`82.51%`**
@@ -82,7 +82,7 @@ The [model repository](https://huggingface.co/yanty123/voxwam) stores one folder
 | `VoxWAM-VAE-ABC8` | Causal 3D Occupancy VAE | 140.6M | Shared spatial-$8\times$ / temporal-$1\times$ codec (`98.86%` GT→VAE IoU; 57.5M encoder used by policy) |
 | `VoxWAM-History-Codec` | Point-History Encoder | 1.9M | Frozen continuous-time gripper/keypoint history codec (`max_time=3.0s`) |
 | `VoxWAM-Perc-LIBERO` | RGB → 3D Perception | 2.4M* | Prototype-specialized LIBERO frontend (`95.68%` post-VAE IoU, `92.74%` target recall) |
-| `VoxWAM-WM-LIBERO` | 4D World Model (`VoxWAM-WM`) | 213.7M | LIBERO 4D DiT (`70.65%` New F1, `97.52%` Obj IoU, `3.82%` Ghost, `4.92 cm` 3D displacement EPE) |
+| `VoxWAM-WM-LIBERO` | 4D World Model (`VoxWAM-WM`) | 160.4M | LIBERO 4D DiT (`70.65%` New F1, `97.52%` Obj IoU, `3.82%` Ghost, `4.92 cm` 3D displacement EPE) |
 | `VoxWAM-Policy-LIBERO-RGB` | Manipulation Policy (Route C) | 801.2M | Flagship calibrated-RGB policy (`94.65%` LIBERO, `82.51%` full 10,030 LIBERO-Plus, `85.62%` Camera OOD) |
 
 *\*Paired with frozen `DA3METRIC-LARGE` (334M). Policy checkpoints bundle their fine-tuned encoder-only Florence-2 weights plus lightweight tokenizer/config metadata, avoiding duplicate Florence downloads.*
