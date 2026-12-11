@@ -3,6 +3,7 @@
 <h1>VoxWAM: 4D Semantic Occupancy Fields for World-Action Manipulation from Multi-View RGB</h1>
 
 <p>
+  <a href="VoxWAM.pdf"><img src="https://img.shields.io/badge/Paper-PDF-b31b1b" alt="Paper (PDF)"></a>
   <a href="https://yanty123.github.io/voxwam/"><img src="https://img.shields.io/badge/Project-Page-257de0" alt="Project Page"></a>
   <a href="https://huggingface.co/yanty123/voxwam"><img src="https://img.shields.io/badge/Models-HuggingFace-f59e0b" alt="HuggingFace Models"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-0aac23" alt="License"></a>
