@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>VoxWAM: 4D Semantic Occupancy Fields for World-Action Manipulation</title>
+  <title>VoxWAM: 4D Semantic Occupancy Fields for World-Action Manipulation from Multi-View RGB</title>
   <meta name="description" content="VoxWAM: 3D-native world-action framework operating purely from calibrated multi-view RGB on LIBERO and LIBERO-Plus without depth sensors or web-video generative backbones.">
   <link rel="stylesheet" href="assets/styles.css">
 </head>
@@ -27,15 +27,45 @@
     <section class="hero">
       <div class="venue-pill">3D-Native World-Action Model · LIBERO Inference Release · Pure Calibrated RGB</div>
       <h1><span class="accent">VoxWAM</span>: 4D Semantic Occupancy Fields for World-Action Manipulation from Multi-View RGB</h1>
-      <div class="authors">VoxWAM Project Team &nbsp;·&nbsp; Open-Source LIBERO Inference Code, 4D World Model &amp; Policy Weights</div>
+      <div class="byline">
+        <div class="authors">
+          <span>Tianyi Yan<sup>1,2</sup></span>
+          <span>Zijun Wang<sup>2</sup></span>
+          <span>Dubing Chen<sup>1</sup></span>
+          <span>Jiasen Zheng<sup>3</sup></span>
+          <span>Xingtai Gui<sup>1</sup></span>
+          <span>Huan Zheng<sup>1</sup></span>
+          <span>Siyu Ren<sup>2,†</sup></span>
+          <span>FengJiao Chen<sup>2</sup></span>
+          <span>Xuezhi Cao<sup>2</sup></span>
+          <span>Cheng-zhong Xu<sup>1</sup></span>
+          <span>Jianbing Shen<sup>1,✉︎</sup></span>
+        </div>
+        <div class="affiliations">
+          <span><sup>1</sup>University of Macau</span>
+          <span><sup>2</sup>Meituan</span>
+          <span><sup>3</sup>Northwestern University</span>
+        </div>
+        <div class="author-notes">
+          <span><b>†</b> Project lead</span>
+          <span><b>✉︎</b> Corresponding author</span>
+        </div>
+      </div>
 
       <div class="cta-row">
-        <a class="btn-cta primary" href="#world-demo">4D World Model Demo ↓</a>
-        <a class="btn-cta" href="#rgb2occ-demo">RGB → 3D Occupancy ↓</a>
-        <a class="btn-cta" href="https://raw.githubusercontent.com/yanty123/voxwam/main/VoxWAM.pdf" target="_blank" rel="noopener noreferrer">Paper (PDF)</a>
-        <a class="btn-cta" href="https://github.com/yanty123/voxwam">Inference Code <span class="badge-soon">GitHub</span></a>
-        <a class="btn-cta" href="https://huggingface.co/yanty123/voxwam">Weights <span class="badge-soon">HuggingFace</span></a>
-        <a class="btn-cta" href="#bibtex">BibTeX</a>
+        <div class="cta-group">
+          <a class="btn-cta primary" href="https://arxiv.org/abs/2612.40194" target="_blank" rel="noopener noreferrer">arXiv 2612.40194</a>
+          <a class="btn-cta" href="https://raw.githubusercontent.com/yanty123/voxwam/main/VoxWAM.pdf" target="_blank" rel="noopener noreferrer">Paper (PDF)</a>
+          <a class="btn-cta" href="#bibtex">BibTeX</a>
+        </div>
+        <div class="cta-group">
+          <a class="btn-cta" href="https://github.com/yanty123/voxwam">Code <span class="badge-soon">GitHub</span></a>
+          <a class="btn-cta" href="https://huggingface.co/yanty123/voxwam">Weights <span class="badge-soon">HuggingFace</span></a>
+        </div>
+        <div class="cta-group">
+          <a class="btn-cta" href="#world-demo">4D World Demo ↓</a>
+          <a class="btn-cta" href="#rgb2occ-demo">RGB → 3D Demo ↓</a>
+        </div>
       </div>
 
       <div class="kpi-grid">
@@ -360,10 +390,14 @@ future_4d = wm.simulate(
       <div class="bib-wrap">
         <button id="copy-bib-btn" class="copy-btn" type="button">Copy BibTeX</button>
 <pre id="bibtex-code" class="code-block"><code>@misc{voxwam2026,
-  title     = {VoxWAM: 4D Semantic Occupancy Fields for World-Action Manipulation from Multi-View RGB},
-  author    = {VoxWAM Authors},
-  note      = {Preprint},
-  year      = {2026}
+  title         = {{VoxWAM}: {4D} Semantic Occupancy Fields for World-Action Manipulation from Multi-View {RGB}},
+  author        = {Tianyi Yan and Zijun Wang and Dubing Chen and Jiasen Zheng and Xingtai Gui and Huan Zheng
+                   and Siyu Ren and FengJiao Chen and Xuezhi Cao and Cheng-zhong Xu and Jianbing Shen},
+  year          = {2026},
+  eprint        = {2612.40194},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.RO},
+  url           = {https://arxiv.org/abs/2612.40194}
 }</code></pre>
       </div>
     </section>
